@@ -2,11 +2,12 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { Card } from "@/components/Card";
 import { SignInButton } from "@/components/SignInButton";
-import { isDlsuEmail } from "@/lib/dlsu";
 
 export default async function LandingPage() {
   const session = await auth();
-  if (isDlsuEmail(session?.user?.email)) redirect("/success");
+  // Any session here is DLSU-verified by construction — the signIn callback
+  // in src/auth.ts rejects non-DLSU accounts before a session is created.
+  if (session?.user) redirect("/success");
 
   return (
     <Card>

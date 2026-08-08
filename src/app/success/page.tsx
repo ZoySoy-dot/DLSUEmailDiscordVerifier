@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { Card } from "@/components/Card";
 import { SignOutButton } from "@/components/SignOutButton";
-import { isDlsuEmail } from "@/lib/dlsu";
 
 export default async function SuccessPage({
   searchParams,
@@ -11,12 +10,14 @@ export default async function SuccessPage({
   searchParams: Promise<{ discord?: string }>;
 }) {
   const session = await auth();
-  if (!isDlsuEmail(session?.user?.email)) redirect("/");
+  // Any session here is DLSU-verified by construction (see src/auth.ts).
+  // Only bounce if there's no session at all.
+  if (!session?.user) redirect("/");
 
   const { discord } = await searchParams;
   const connected = discord === "connected";
 
-  const email = session!.user!.email!;
+  const email = session.user.email ?? "your DLSU account";
   const inviteUrl =
     process.env.NEXT_PUBLIC_DISCORD_INVITE_URL ||
     "https://discord.com/channels/@me";

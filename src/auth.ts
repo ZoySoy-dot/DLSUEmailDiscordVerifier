@@ -53,5 +53,20 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
       return allowed;
     },
+
+    // Auth.js v5 beta doesn't always propagate `user.email` from the sign-in
+    // event into the JWT (and therefore the session) reliably. Pin it here so
+    // downstream server components can always read session.user.email.
+    async jwt({ token, user, profile }) {
+      const email = user?.email ?? profile?.email;
+      if (email) token.email = email;
+      return token;
+    },
+    async session({ session, token }) {
+      if (session.user && typeof token.email === "string") {
+        session.user.email = token.email;
+      }
+      return session;
+    },
   },
 });

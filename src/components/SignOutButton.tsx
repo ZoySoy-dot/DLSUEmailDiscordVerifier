@@ -1,7 +1,7 @@
 import { doSignOut } from "@/actions";
 
 const DEFAULT_LINK_CLASS =
-  "text-sm text-white/50 underline decoration-white/20 decoration-1 underline-offset-4 transition hover:text-white hover:decoration-white/60";
+  "text-sm text-gray-500 underline decoration-gray-300 decoration-1 underline-offset-4 transition hover:text-gray-900 hover:decoration-gray-500";
 
 export function SignOutButton({
   className = DEFAULT_LINK_CLASS,

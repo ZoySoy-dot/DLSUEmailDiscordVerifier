@@ -3,15 +3,15 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
-  --focus-offset: #0a0e0c;
+  color-scheme: light;
+  --focus-offset: #F7F8FA;
 }
 
 html,
 body {
   min-height: 100vh;
-  background-color: #0a0e0c;
-  color: #e6f4ee;
+  background-color: #F7F8FA;
+  color: #111827;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -19,7 +19,7 @@ body {
 @keyframes cardIn {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.985);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -27,25 +27,10 @@ body {
   }
 }
 
-@keyframes glowPulse {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 0.75;
-  }
-}
-
 .animate-card-in {
-  animation: cardIn 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: cardIn 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.animate-glow {
-  animation: glowPulse 6s ease-in-out infinite;
-}
-
-/* A hairline serif tabular figure treatment for the email hero. */
 .email-hero {
   font-feature-settings: "ss01", "cv11";
   letter-spacing: -0.01em;

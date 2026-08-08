@@ -16,13 +16,7 @@ export default async function ErrorPage({
     reason === "discord"
       ? {
           eyebrow: "Connection failed",
-          title: (
-            <>
-              Couldn&rsquo;t connect
-              <br />
-              <span className="text-white/80">your Discord.</span>
-            </>
-          ),
+          title: "Couldn’t connect your Discord",
           body: (
             <>
               We verified your DLSU account, but linking Discord didn&rsquo;t
@@ -40,18 +34,13 @@ export default async function ErrorPage({
         }
       : {
           eyebrow: "Wrong account",
-          title: (
-            <>
-              That&rsquo;s not a
-              <br />
-              <span className="text-white/80">DLSU account.</span>
-            </>
-          ),
+          title: "That’s not a DLSU account",
           body: (
             <>
-              Only <span className="text-white/90">@dlsu.edu.ph</span> Google
-              accounts can be verified for the Discord server. Please sign in
-              with your official DLSU account.
+              Only{" "}
+              <span className="font-medium text-gray-900">@dlsu.edu.ph</span>{" "}
+              Google accounts can be verified for the Discord server. Please
+              sign in with your official DLSU account.
             </>
           ),
           primary: {
@@ -65,39 +54,39 @@ export default async function ErrorPage({
     <Card>
       <div className="flex items-center gap-2">
         <BadgeIcon />
-        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-amber-300/80">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-700">
           {copy.eyebrow}
         </span>
       </div>
 
-      <h1 className="mt-8 font-serif text-3xl leading-tight tracking-tight text-white sm:text-4xl">
+      <h1 className="mt-8 font-serif text-3xl leading-tight tracking-tight text-gray-900 sm:text-[36px]">
         {copy.title}
       </h1>
 
-      <p className="mt-5 text-[15px] leading-relaxed text-white/65">
+      <p className="mt-4 text-[15px] leading-relaxed text-gray-600">
         {copy.body}
       </p>
 
-      <div className="mt-9 space-y-3">
+      <div className="mt-8 space-y-3">
         {copy.primary.kind === "signout" ? (
           <SignOutButton
             label={copy.primary.label}
-            className="inline-flex w-full items-center justify-center rounded-xl bg-dlsu px-5 py-3.5 text-[15px] font-medium text-white shadow-lg shadow-dlsu-dark/40 transition duration-150 hover:-translate-y-0.5 hover:bg-dlsu-light hover:shadow-xl active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-dlsu-light focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-offset)]"
+            className="inline-flex w-full items-center justify-center rounded-lg bg-dlsu px-5 py-3 text-[15px] font-medium text-white shadow-sm transition duration-150 hover:bg-dlsu-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-dlsu focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-offset)]"
           />
         ) : (
           <>
             <Link
               href={copy.primary.href}
-              className="inline-flex w-full items-center justify-center rounded-xl bg-[#5865F2] px-5 py-3.5 text-[15px] font-medium text-white shadow-lg shadow-[#5865F2]/25 transition duration-150 hover:-translate-y-0.5 hover:bg-[#6E7EF9] hover:shadow-xl active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8E97F9] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-offset)]"
+              className="inline-flex w-full items-center justify-center rounded-lg bg-[#5865F2] px-5 py-3 text-[15px] font-medium text-white shadow-sm transition duration-150 hover:bg-[#4752C4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5865F2] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-offset)]"
             >
               {copy.primary.label}
             </Link>
-            <div className="flex justify-center">
+            <div className="flex justify-center pt-1">
               <SignOutButton label="Sign out and start over" />
             </div>
           </>
         )}
-        <p className="text-center text-xs text-white/40">{copy.tip}</p>
+        <p className="text-center text-xs text-gray-400">{copy.tip}</p>
       </div>
     </Card>
   );
@@ -105,7 +94,7 @@ export default async function ErrorPage({
 
 function BadgeIcon() {
   return (
-    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-500/15 text-amber-300 ring-1 ring-inset ring-amber-400/25">
+    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-50 text-amber-600 ring-1 ring-inset ring-amber-200">
       <svg
         viewBox="0 0 24 24"
         className="h-4 w-4"

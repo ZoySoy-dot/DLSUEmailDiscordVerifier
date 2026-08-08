@@ -10,8 +10,6 @@ export default async function SuccessPage({
   searchParams: Promise<{ discord?: string }>;
 }) {
   const session = await auth();
-  // Any session here is DLSU-verified by construction (see src/auth.ts).
-  // Only bounce if there's no session at all.
   if (!session?.user) redirect("/");
 
   const { discord } = await searchParams;
@@ -25,18 +23,17 @@ export default async function SuccessPage({
   return (
     <Card>
       <div className="flex items-center gap-2">
-        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-dlsu-light">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-dlsu">
           {connected ? "All done" : "One step to go"}
         </span>
       </div>
 
-      {/* Step 1 — always done */}
       <StepRow
         n={1}
         title="DLSU account verified"
         state="done"
         body={
-          <p className="email-hero mt-2 break-all font-serif text-2xl leading-tight text-white sm:text-[26px]">
+          <p className="email-hero mt-1.5 break-all font-serif text-2xl leading-tight text-gray-900 sm:text-[26px]">
             {email}
           </p>
         }
@@ -44,19 +41,18 @@ export default async function SuccessPage({
 
       <Divider />
 
-      {/* Step 2 — Connect Discord */}
       <StepRow
         n={2}
         title={connected ? "Discord connected" : "Connect your Discord"}
         state={connected ? "done" : "current"}
         body={
           connected ? (
-            <p className="mt-2 text-[15px] leading-relaxed text-white/65">
+            <p className="mt-1.5 text-[15px] leading-relaxed text-gray-600">
               Head back to the server &mdash; your verified role should appear
               shortly.
             </p>
           ) : (
-            <p className="mt-2 text-[15px] leading-relaxed text-white/65">
+            <p className="mt-1.5 text-[15px] leading-relaxed text-gray-600">
               Link your Discord account so the server can grant you the
               verified role automatically.
             </p>
@@ -68,7 +64,7 @@ export default async function SuccessPage({
         {connected ? (
           <Link
             href={inviteUrl}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-dlsu px-5 py-3.5 text-[15px] font-medium text-white shadow-lg shadow-dlsu-dark/40 transition duration-150 hover:-translate-y-0.5 hover:bg-dlsu-light hover:shadow-xl active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-dlsu-light focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-offset)]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-dlsu px-5 py-3 text-[15px] font-medium text-white shadow-sm transition duration-150 hover:bg-dlsu-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-dlsu focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-offset)]"
           >
             <DiscordGlyph />
             Return to Discord
@@ -76,14 +72,14 @@ export default async function SuccessPage({
         ) : (
           <Link
             href="/api/discord/authorize"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#5865F2] px-5 py-3.5 text-[15px] font-medium text-white shadow-lg shadow-[#5865F2]/25 transition duration-150 hover:-translate-y-0.5 hover:bg-[#6E7EF9] hover:shadow-xl active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8E97F9] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-offset)]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#5865F2] px-5 py-3 text-[15px] font-medium text-white shadow-sm transition duration-150 hover:bg-[#4752C4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5865F2] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-offset)]"
           >
             <DiscordGlyph />
             Connect Discord
           </Link>
         )}
 
-        <div className="flex justify-center">
+        <div className="flex justify-center pt-1">
           <SignOutButton />
         </div>
       </div>
@@ -106,10 +102,10 @@ function StepRow({
   return (
     <div className="mt-6 flex gap-4">
       <div
-        className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ring-1 ring-inset ${
+        className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${
           done
-            ? "bg-dlsu/25 text-dlsu-light ring-dlsu-light/25"
-            : "bg-white/[0.06] text-white/70 ring-white/10"
+            ? "bg-dlsu text-white"
+            : "border border-gray-300 bg-white text-gray-500"
         }`}
         aria-hidden="true"
       >
@@ -118,7 +114,7 @@ function StepRow({
       <div className="min-w-0 flex-1">
         <p
           className={`text-[13px] font-medium ${
-            done ? "text-white/50" : "text-white"
+            done ? "text-gray-500" : "text-gray-900"
           }`}
         >
           {title}
@@ -130,7 +126,7 @@ function StepRow({
 }
 
 function Divider() {
-  return <div className="mt-6 h-px w-full bg-white/[0.06]" />;
+  return <div className="mt-6 h-px w-full bg-gray-100" />;
 }
 
 function CheckGlyph() {

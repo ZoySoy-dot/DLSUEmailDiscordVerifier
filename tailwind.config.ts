@@ -5,17 +5,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // DLSU brand green
         dlsu: {
           DEFAULT: "#006F51",
           dark: "#00563E",
           light: "#00A97F",
-          glow: "#0BC28A",
-        },
-        surface: {
-          base: "#0A0E0C",
-          raised: "#0F1613",
-          border: "rgba(255,255,255,0.08)",
+          subtle: "#E9F4EF",
         },
       },
       fontFamily: {
@@ -39,7 +33,7 @@ const config: Config = {
         ],
       },
       boxShadow: {
-        card: "0 30px 80px -30px rgba(0, 111, 81, 0.45), 0 0 0 1px rgba(255,255,255,0.03) inset",
+        card: "0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px -12px rgba(15, 23, 42, 0.10)",
       },
     },
   },

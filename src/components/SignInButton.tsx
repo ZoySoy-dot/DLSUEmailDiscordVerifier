@@ -11,7 +11,7 @@ export function SignInButton({
     <button
       type="button"
       onClick={() => signIn("google", { callbackUrl: "/success" })}
-      className="group inline-flex w-full items-center justify-center gap-3 rounded-xl bg-white px-5 py-3.5 text-[15px] font-medium text-neutral-900 shadow-lg shadow-black/30 ring-1 ring-inset ring-black/5 transition duration-150 hover:-translate-y-0.5 hover:bg-neutral-50 hover:shadow-xl active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-dlsu-light focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-offset)]"
+      className="inline-flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white px-5 py-3 text-[15px] font-medium text-gray-800 shadow-sm transition duration-150 hover:border-gray-400 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-dlsu focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-offset)]"
     >
       <GoogleG />
       <span>{label}</span>

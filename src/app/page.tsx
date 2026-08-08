@@ -5,37 +5,33 @@ import { SignInButton } from "@/components/SignInButton";
 
 export default async function LandingPage() {
   const session = await auth();
-  // Any session here is DLSU-verified by construction — the signIn callback
-  // in src/auth.ts rejects non-DLSU accounts before a session is created.
   if (session?.user) redirect("/success");
 
   return (
     <Card>
       <div className="flex items-center gap-2.5">
         <ShieldMark />
-        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-white/50">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-500">
           De La Salle University
         </span>
       </div>
 
-      <h1 className="mt-8 font-serif text-4xl leading-[1.05] tracking-tight text-white sm:text-5xl">
-        Discord
-        <br />
-        <span className="text-dlsu-light">Verification.</span>
+      <h1 className="mt-8 font-serif text-4xl leading-[1.1] tracking-tight text-gray-900 sm:text-[42px]">
+        Discord Verification
       </h1>
 
-      <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/65">
+      <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-gray-600">
         Sign in with your DLSU Google account to unlock verified access to the
         Discord server. Only{" "}
-        <span className="text-white/90">@dlsu.edu.ph</span> accounts are
-        accepted.
+        <span className="font-medium text-gray-900">@dlsu.edu.ph</span> accounts
+        are accepted.
       </p>
 
-      <div className="mt-9">
+      <div className="mt-8">
         <SignInButton />
       </div>
 
-      <div className="mt-5 flex items-center justify-center gap-1.5 text-[11px] text-white/40">
+      <div className="mt-5 flex items-center justify-center gap-1.5 text-[11px] text-gray-400">
         <LockGlyph />
         <span>Secured by Google Sign-In</span>
       </div>
@@ -45,7 +41,7 @@ export default async function LandingPage() {
 
 function ShieldMark() {
   return (
-    <div className="flex h-7 w-7 items-center justify-center rounded-md bg-dlsu/25 text-dlsu-light ring-1 ring-inset ring-dlsu-light/20">
+    <div className="flex h-7 w-7 items-center justify-center rounded-md bg-dlsu-subtle text-dlsu">
       <svg
         viewBox="0 0 24 24"
         className="h-4 w-4"

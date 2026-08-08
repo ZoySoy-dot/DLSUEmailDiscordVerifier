@@ -6,15 +6,7 @@ import {
   DISCORD_OAUTH_SCOPES,
   DISCORD_STATE_COOKIE,
 } from "@/lib/discord";
-
-const DLSU_DOMAIN = "dlsu.edu.ph";
-
-function isDlsuEmail(email: string | null | undefined): boolean {
-  if (!email) return false;
-  const lower = email.toLowerCase();
-  const at = lower.lastIndexOf("@");
-  return at !== -1 && lower.slice(at + 1) === DLSU_DOMAIN;
-}
+import { isDlsuEmail } from "@/lib/dlsu";
 
 export async function GET(req: NextRequest) {
   // Do not start the Discord OAuth flow unless the user has an active

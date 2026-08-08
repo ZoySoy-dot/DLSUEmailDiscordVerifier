@@ -1,15 +1,6 @@
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
-
-const DLSU_DOMAIN = "dlsu.edu.ph";
-
-function isDlsuEmail(email: string | null | undefined): boolean {
-  if (!email) return false;
-  const lower = email.toLowerCase();
-  const at = lower.lastIndexOf("@");
-  if (at === -1) return false;
-  return lower.slice(at + 1) === DLSU_DOMAIN;
-}
+import { DLSU_DOMAIN, isDlsuEmail } from "@/lib/dlsu";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [
@@ -32,11 +23,35 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     error: "/error",
   },
   callbacks: {
-    async signIn({ profile, account }) {
+    async signIn({ user, profile, account }) {
       if (account?.provider !== "google") return false;
-      // Prefer the verified email straight from the Google ID token profile.
-      // Never trust anything the client sent.
-      return isDlsuEmail(profile?.email);
+
+      // Read email from both the ID-token profile and the normalized user
+      // object. In Auth.js v5 (currently beta), `profile.email` is sometimes
+      // undefined on the very first sign-in for a given browser/session,
+      // while `user.email` is populated — checking both prevents a spurious
+      // rejection on first attempt that would falsely look like a
+      // "not a DLSU account" error.
+      const email = profile?.email ?? user?.email;
+
+      // Google marks unverified emails with `email_verified: false`. Treat
+      // missing as verified (older tokens may omit the claim).
+      const emailVerified = profile?.email_verified !== false;
+
+      const allowed = emailVerified && isDlsuEmail(email);
+
+      if (!allowed && process.env.NODE_ENV !== "production") {
+        // Dev-only diagnostic. Don't log full tokens; email is not a secret
+        // here since it's the thing we're gating on.
+        console.warn("[auth] Rejected sign-in", {
+          email: email ?? "(missing)",
+          emailVerified,
+          hasProfile: !!profile,
+          hasUser: !!user,
+        });
+      }
+
+      return allowed;
     },
   },
 });

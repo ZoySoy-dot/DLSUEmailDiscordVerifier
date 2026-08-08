@@ -2,10 +2,11 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { Card } from "@/components/Card";
 import { SignInButton } from "@/components/SignInButton";
+import { isDlsuEmail } from "@/lib/dlsu";
 
 export default async function LandingPage() {
   const session = await auth();
-  if (session?.user) redirect("/success");
+  if (isDlsuEmail(session?.user?.email)) redirect("/success");
 
   return (
     <Card>

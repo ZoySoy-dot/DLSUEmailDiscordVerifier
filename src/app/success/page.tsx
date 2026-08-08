@@ -3,15 +3,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { Card } from "@/components/Card";
 import { SignOutButton } from "@/components/SignOutButton";
-
-const DLSU_DOMAIN = "dlsu.edu.ph";
-
-function isDlsuEmail(email: string | null | undefined): boolean {
-  if (!email) return false;
-  const lower = email.toLowerCase();
-  const at = lower.lastIndexOf("@");
-  return at !== -1 && lower.slice(at + 1) === DLSU_DOMAIN;
-}
+import { isDlsuEmail } from "@/lib/dlsu";
 
 export default async function SuccessPage({
   searchParams,

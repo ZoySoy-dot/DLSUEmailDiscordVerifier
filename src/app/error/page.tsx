@@ -81,7 +81,6 @@ export default async function ErrorPage({
       <div className="mt-9 space-y-3">
         {copy.primary.kind === "signout" ? (
           <SignOutButton
-            callbackUrl="/"
             label={copy.primary.label}
             className="inline-flex w-full items-center justify-center rounded-xl bg-dlsu px-5 py-3.5 text-[15px] font-medium text-white shadow-lg shadow-dlsu-dark/40 transition duration-150 hover:-translate-y-0.5 hover:bg-dlsu-light hover:shadow-xl active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-dlsu-light focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-offset)]"
           />

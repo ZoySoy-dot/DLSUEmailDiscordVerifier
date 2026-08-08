@@ -4,39 +4,91 @@ import { auth } from "@/auth";
 import { Card } from "@/components/Card";
 import { SignOutButton } from "@/components/SignOutButton";
 
-export default async function SuccessPage() {
-  const session = await auth();
-  if (!session?.user) redirect("/");
+const DLSU_DOMAIN = "dlsu.edu.ph";
 
-  const email = session.user.email ?? "unknown";
+function isDlsuEmail(email: string | null | undefined): boolean {
+  if (!email) return false;
+  const lower = email.toLowerCase();
+  const at = lower.lastIndexOf("@");
+  return at !== -1 && lower.slice(at + 1) === DLSU_DOMAIN;
+}
+
+export default async function SuccessPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ discord?: string }>;
+}) {
+  const session = await auth();
+  if (!isDlsuEmail(session?.user?.email)) redirect("/");
+
+  const { discord } = await searchParams;
+  const connected = discord === "connected";
+
+  const email = session!.user!.email!;
+  const inviteUrl =
+    process.env.NEXT_PUBLIC_DISCORD_INVITE_URL ||
+    "https://discord.com/channels/@me";
 
   return (
     <Card>
       <div className="flex items-center gap-2">
-        <VerifiedBadge />
         <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-dlsu-light">
-          Verified
+          {connected ? "All done" : "One step to go"}
         </span>
       </div>
 
-      <p className="mt-8 text-sm text-white/50">Signed in as</p>
-      <p className="email-hero mt-2 break-all font-serif text-3xl leading-tight text-white sm:text-[34px]">
-        {email}
-      </p>
+      {/* Step 1 — always done */}
+      <StepRow
+        n={1}
+        title="DLSU account verified"
+        state="done"
+        body={
+          <p className="email-hero mt-2 break-all font-serif text-2xl leading-tight text-white sm:text-[26px]">
+            {email}
+          </p>
+        }
+      />
 
-      <p className="mt-6 text-[15px] leading-relaxed text-white/65">
-        You&rsquo;re all set. You can now return to Discord and use the verified
-        role in the server.
-      </p>
+      <Divider />
 
-      <div className="mt-9 space-y-3">
-        <Link
-          href="https://discord.com/channels/@me"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-dlsu px-5 py-3.5 text-[15px] font-medium text-white shadow-lg shadow-dlsu-dark/40 transition duration-150 hover:-translate-y-0.5 hover:bg-dlsu-light hover:shadow-xl active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-dlsu-light focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-offset)]"
-        >
-          <DiscordGlyph />
-          Return to Discord
-        </Link>
+      {/* Step 2 — Connect Discord */}
+      <StepRow
+        n={2}
+        title={connected ? "Discord connected" : "Connect your Discord"}
+        state={connected ? "done" : "current"}
+        body={
+          connected ? (
+            <p className="mt-2 text-[15px] leading-relaxed text-white/65">
+              Head back to the server &mdash; your verified role should appear
+              shortly.
+            </p>
+          ) : (
+            <p className="mt-2 text-[15px] leading-relaxed text-white/65">
+              Link your Discord account so the server can grant you the
+              verified role automatically.
+            </p>
+          )
+        }
+      />
+
+      <div className="mt-8 space-y-3">
+        {connected ? (
+          <Link
+            href={inviteUrl}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-dlsu px-5 py-3.5 text-[15px] font-medium text-white shadow-lg shadow-dlsu-dark/40 transition duration-150 hover:-translate-y-0.5 hover:bg-dlsu-light hover:shadow-xl active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-dlsu-light focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-offset)]"
+          >
+            <DiscordGlyph />
+            Return to Discord
+          </Link>
+        ) : (
+          <Link
+            href="/api/discord/authorize"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#5865F2] px-5 py-3.5 text-[15px] font-medium text-white shadow-lg shadow-[#5865F2]/25 transition duration-150 hover:-translate-y-0.5 hover:bg-[#6E7EF9] hover:shadow-xl active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8E97F9] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-offset)]"
+          >
+            <DiscordGlyph />
+            Connect Discord
+          </Link>
+        )}
 
         <div className="flex justify-center">
           <SignOutButton />
@@ -46,22 +98,62 @@ export default async function SuccessPage() {
   );
 }
 
-function VerifiedBadge() {
+function StepRow({
+  n,
+  title,
+  state,
+  body,
+}: {
+  n: number;
+  title: string;
+  state: "done" | "current";
+  body: React.ReactNode;
+}) {
+  const done = state === "done";
   return (
-    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-dlsu/25 text-dlsu-light ring-1 ring-inset ring-dlsu-light/25">
-      <svg
-        viewBox="0 0 24 24"
-        className="h-3.5 w-3.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+    <div className="mt-6 flex gap-4">
+      <div
+        className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ring-1 ring-inset ${
+          done
+            ? "bg-dlsu/25 text-dlsu-light ring-dlsu-light/25"
+            : "bg-white/[0.06] text-white/70 ring-white/10"
+        }`}
         aria-hidden="true"
       >
-        <path d="M20 6 9 17l-5-5" />
-      </svg>
+        {done ? <CheckGlyph /> : n}
+      </div>
+      <div className="min-w-0 flex-1">
+        <p
+          className={`text-[13px] font-medium ${
+            done ? "text-white/50" : "text-white"
+          }`}
+        >
+          {title}
+        </p>
+        {body}
+      </div>
     </div>
+  );
+}
+
+function Divider() {
+  return <div className="mt-6 h-px w-full bg-white/[0.06]" />;
+}
+
+function CheckGlyph() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="h-3.5 w-3.5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
   );
 }
 

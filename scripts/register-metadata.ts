@@ -4,10 +4,10 @@
 //
 //   npm run register:metadata
 //
-// Reads DISCORD_CLIENT_ID and DISCORD_BOT_TOKEN from .env.local.
+// Reads DISCORD_CLIENT_ID and DISCORD_BOT_TOKEN from .env.
 
 import { config } from "dotenv";
-config({ path: ".env.local" });
+config({ path: ".env" });
 
 const { DISCORD_CLIENT_ID, DISCORD_BOT_TOKEN } = process.env;
 

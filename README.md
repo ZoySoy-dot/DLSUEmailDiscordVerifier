@@ -64,11 +64,7 @@ npm install
 
 ### 4. Configure environment variables
 
-Copy `.env.example` to `.env.local` and fill in the values:
-
-```bash
-cp .env.example .env.local
-```
+Create a `.env` at the repo root and fill in the values (see the key list below). `.env` is git-ignored.
 
 Generate `AUTH_SECRET` with:
 
@@ -109,7 +105,7 @@ Once the metadata schema is registered:
 
 1. Push this repo to GitHub.
 2. Import the project in Vercel.
-3. Add every value from `.env.local` under **Project → Settings → Environment Variables**. In particular set `NEXTAUTH_URL` and `DISCORD_REDIRECT_URI` to their production equivalents.
+3. Add every value from `.env` under **Project → Settings → Environment Variables**. In particular set `NEXTAUTH_URL` and `DISCORD_REDIRECT_URI` to their production equivalents.
 4. In Google Cloud Console, add the production redirect URI (`https://<domain>/api/auth/callback/google`).
 5. In the Discord Developer Portal, add the production Discord redirect (`https://<domain>/api/discord/callback`) and update the **Linked Roles Verification URL**.
 6. Deploy.

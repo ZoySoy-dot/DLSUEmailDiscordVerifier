@@ -1,0 +1,38 @@
+// Prisma schema for the DLSU Verifier admin console.
+// After editing, run: npx prisma migrate dev --name <change>
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// One row per Discord account that has completed the DLSU-linked flow.
+// Keyed by Discord user id so re-linking the same Discord account updates in
+// place instead of creating duplicates.
+model LinkedAccount {
+  discordUserId     String    @id @map("discord_user_id")
+  discordUsername   String    @map("discord_username")
+  discordGlobalName String?   @map("discord_global_name")
+  dlsuEmail         String    @map("dlsu_email")
+
+  // Discord OAuth refresh token, AES-256-GCM encrypted at rest. Required so an
+  // admin can push `dlsu_verified: 0` for this user without their cooperation.
+  refreshTokenEnc   String    @map("refresh_token_enc")
+
+  linkedAt          DateTime  @default(now()) @map("linked_at")
+  updatedAt         DateTime  @updatedAt      @map("updated_at")
+
+  // Non-null iff the account has been revoked (either by the user via the
+  // /success unlink flow, or by an admin from /admin). We keep the row so
+  // audit history survives across re-links.
+  revokedAt         DateTime? @map("revoked_at")
+  revokedBy         String?   @map("revoked_by")
+
+  @@index([dlsuEmail])
+  @@index([revokedAt])
+  @@map("linked_accounts")
+}

@@ -14,6 +14,7 @@ export default async function SuccessPage({
 
   const { discord } = await searchParams;
   const connected = discord === "connected";
+  const unlinked = discord === "unlinked";
 
   const email = session.user.email ?? "your DLSU account";
   const inviteUrl =
@@ -24,7 +25,11 @@ export default async function SuccessPage({
     <Card>
       <div className="flex items-center gap-2">
         <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-dlsu">
-          {connected ? "All done" : "One step to go"}
+          {connected
+            ? "All done"
+            : unlinked
+              ? "Discord unlinked"
+              : "One step to go"}
         </span>
       </div>
 
@@ -51,6 +56,11 @@ export default async function SuccessPage({
               Head back to the server &mdash; your verified role should appear
               shortly.
             </p>
+          ) : unlinked ? (
+            <p className="mt-1.5 text-[15px] leading-relaxed text-gray-600">
+              Your Discord account has been unlinked. The verified role will be
+              removed shortly. You can reconnect anytime.
+            </p>
           ) : (
             <p className="mt-1.5 text-[15px] leading-relaxed text-gray-600">
               Link your Discord account so the server can grant you the
@@ -62,20 +72,28 @@ export default async function SuccessPage({
 
       <div className="mt-8 space-y-3">
         {connected ? (
-          <Link
-            href={inviteUrl}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-dlsu px-5 py-3 text-[15px] font-medium text-white shadow-sm transition duration-150 hover:bg-dlsu-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-dlsu focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-offset)]"
-          >
-            <DiscordGlyph />
-            Return to Discord
-          </Link>
+          <>
+            <Link
+              href={inviteUrl}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-dlsu px-5 py-3 text-[15px] font-medium text-white shadow-sm transition duration-150 hover:bg-dlsu-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-dlsu focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-offset)]"
+            >
+              <DiscordGlyph />
+              Return to Discord
+            </Link>
+            <Link
+              href="/api/discord/authorize?mode=unlink"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-5 py-3 text-[15px] font-medium text-gray-700 shadow-sm transition duration-150 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-offset)]"
+            >
+              Unlink Discord
+            </Link>
+          </>
         ) : (
           <Link
             href="/api/discord/authorize"
             className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#5865F2] px-5 py-3 text-[15px] font-medium text-white shadow-sm transition duration-150 hover:bg-[#4752C4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5865F2] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--focus-offset)]"
           >
             <DiscordGlyph />
-            Connect Discord
+            {unlinked ? "Reconnect Discord" : "Connect Discord"}
           </Link>
         )}
 

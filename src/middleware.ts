@@ -10,7 +10,7 @@ import { NextResponse } from "next/server";
 //   /error       informational error page
 //   /api/auth/*  NextAuth handler (the sign-in flow itself)
 //   /icon.svg    favicon
-const AUTHENTICATED_PREFIXES = ["/success", "/api/discord"];
+const AUTHENTICATED_PREFIXES = ["/success", "/api/discord", "/admin"];
 
 function requiresAuth(pathname: string): boolean {
   return AUTHENTICATED_PREFIXES.some(
